@@ -22,7 +22,10 @@ const startButton=document.getElementById('start');
 startButton.setAttribute('type','button');
 startButton.onclick=begin;
 startButton.ontouchend=function(e){e.preventDefault();begin()};
-document.getElementById('intro').onclick=function(e){if(e.target===this)begin()};
+const introScreen=document.getElementById('intro');
+introScreen.addEventListener('pointerdown',begin);
+introScreen.addEventListener('touchstart',begin,{passive:true});
+introScreen.addEventListener('click',begin);
 document.getElementById('act').addEventListener('click',interact);
 })();
 </script></body></html>
